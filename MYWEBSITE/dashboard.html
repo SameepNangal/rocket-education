@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+        }
+
+        header {
+            background-color: #2563eb;
+            color: white;
+            padding: 20px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .logout {
+            background-color: white;
+            color: #2563eb;
+
+            border: none;
+            padding: 10px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #1e3a8a;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .card button {
+            background-color: #2563eb;
+            color: white;
+
+            border: none;
+
+            padding: 11px 20px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        @media (max-width: 800px) {
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <header>
+
+        <h1>Student Portal</h1>
+
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <div class="welcome">
+
+            <h2>Welcome, Student!</h2>
+
+            <p>
+                What would you like to access?
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <!-- TEST REPORTS -->
+
+            <div class="card">
+
+                <h3>📝 Test Reports</h3>
+
+                <p>
+                    View your test results and academic performance.
+                </p>
+
+                <button onclick="openReports()">
+                    View Reports
+                </button>
+
+            </div>
+
+
+            <!-- RECORDINGS -->
+
+            <div class="card">
+
+                <h3>🎥 Class Recordings</h3>
+
+                <p>
+                    Watch recordings of your previous classes.
+                </p>
+
+                <button onclick="openRecordings()">
+                    View Recordings
+                </button>
+
+            </div>
+
+
+            <!-- NOTES -->
+
+            <div class="card">
+
+                <h3>📚 Class Notes</h3>
+
+                <p>
+                    Access notes and study materials from your classes.
+                </p>
+
+                <button onclick="openNotes()">
+                    View Notes
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function logout() {
+
+            window.location.href = "index.html";
+
+        }
+
+
+        function openReports() {
+
+            window.location.href = "reports.html";
+
+        }
+
+
+        function openRecordings() {
+
+            window.location.href = "recordings.html";
+
+        }
+
+
+        function openNotes() {
+
+            window.location.href = "notes.html";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

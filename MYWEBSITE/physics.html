@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Physics - Student Portal</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background-color: #2563eb;
+            color: white;
+            padding: 20px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .back-button {
+            background-color: white;
+            color: #2563eb;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading h2 {
+            font-size: 38px;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .section-card {
+            background-color: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.08);
+
+            transition: 0.2s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            font-size: 50px;
+        }
+
+        .section-card h3 {
+            color: #1e3a8a;
+            font-size: 23px;
+        }
+
+        .section-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .open-button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .open-button:hover {
+            background-color: #1d4ed8;
+        }
+
+        @media (max-width: 800px) {
+            .sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <header>
+
+        <h1>My Student Portal</h1>
+
+        <button
+            class="back-button"
+            onclick="goBack()">
+
+            Subjects
+
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <div class="heading">
+
+            <h2>⚛️ Physics</h2>
+
+            <p>
+                Access all your Physics learning materials.
+            </p>
+
+        </div>
+
+
+        <div class="sections">
+
+
+            <!-- TEST REPORTS -->
+
+            <div class="section-card">
+
+                <div class="icon">
+                    📝
+                </div>
+
+                <h3>Test Reports</h3>
+
+                <p>
+                    View your Physics test results
+                    and performance.
+                </p>
+
+                <button
+                    class="open-button"
+                    onclick="openReports()">
+
+                    View Test Reports
+
+                </button>
+
+            </div>
+
+
+            <!-- CLASS NOTES -->
+
+            <div class="section-card">
+
+                <div class="icon">
+                    📚
+                </div>
+
+                <h3>Class Notes</h3>
+
+                <p>
+                    Read and download your
+                    Physics class notes.
+                </p>
+
+                <button
+                    class="open-button"
+                    onclick="openNotes()">
+
+                    View Class Notes
+
+                </button>
+
+            </div>
+
+
+            <!-- RECORDINGS -->
+
+            <div class="section-card">
+
+                <div class="icon">
+                    🎥
+                </div>
+
+                <h3>Class Recordings</h3>
+
+                <p>
+                    Watch recordings of your
+                    Physics classes.
+                </p>
+
+                <button
+                    class="open-button"
+                    onclick="openRecordings()">
+
+                    Watch Recordings
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        function goBack() {
+            window.location.href = "subjects.html";
+        }
+function openReports() {
+
+    window.location.href =
+        "physics-section.html?section=reports";
+
+}
+
+
+function openNotes() {
+
+    window.location.href =
+        "physics-section.html?section=notes";
+
+}
+
+
+function openRecordings() {
+
+    window.location.href =
+        "physics-section.html?section=recordings";
+
+}
+
+    </script>
+
+</body>
+
+</html>

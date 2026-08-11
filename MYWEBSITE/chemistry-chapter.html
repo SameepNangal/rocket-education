@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rocket - Chemistry Chapter</title>
+
+    <style>
+
+        body {
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f7fb;
+
+            color: #222;
+        }
+
+        header {
+            background: #2563eb;
+
+            color: white;
+
+            padding: 20px 40px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        button {
+            background: white;
+
+            color: #2563eb;
+
+            border: none;
+
+            padding: 10px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 900px;
+
+            margin: 50px auto;
+
+            padding: 20px;
+        }
+
+        .content {
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3a8a;
+
+            font-size: 32px;
+        }
+
+        .message {
+            color: #666;
+
+            font-size: 18px;
+
+            margin-top: 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>ROCKET EDUCATION</h1>
+
+    <button onclick="goBack()">
+        Back
+    </button>
+
+</header>
+
+
+<main>
+
+    <div class="content">
+
+        <h2 id="chapterTitle">
+            Chemistry
+        </h2>
+
+        <p
+            class="message"
+            id="contentMessage">
+        </p>
+
+    </div>
+
+</main>
+
+
+<script>
+
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+
+    const section =
+        params.get("section");
+
+
+    const chapter =
+        params.get("chapter");
+
+
+    let sectionName = "Class Notes";
+
+
+    if (section === "recordings") {
+
+        sectionName = "Class Recordings";
+
+    }
+
+
+    if (section === "reports") {
+
+        sectionName = "Test Reports";
+
+    }
+
+
+    document.getElementById("chapterTitle").innerText =
+
+        "Chemistry - Chapter " + chapter;
+
+
+    const contentMessage =
+    document.getElementById("contentMessage");
+
+
+if (section === "notes" && chapter === "3") {
+
+    contentMessage.innerHTML = `
+
+        <h3>📚 Chemistry Chapter 3 Notes</h3>
+
+        <p>
+            Your Chapter 3 class notes are available below.
+        </p>
+
+        <a
+ href="pdfs/pdfs/chemistry-chapter-3.pdf"
+    target="_blank"
+    style="
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        padding: 14px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 15px;
+    "
+>
+    📄 Open Chapter 3 PDF
+</a>
+
+    `;
+
+}
+
+else {
+
+    contentMessage.innerText =
+
+        sectionName +
+        " for Chemistry Chapter " +
+        chapter +
+        " will appear here.";
+
+}
+
+
+    function goBack() {
+
+        window.location.href =
+            "chemistry-section.html?section="
+            + section;
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>

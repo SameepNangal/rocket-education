@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rocket - Physics</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 20px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .back-button {
+            background: white;
+            color: #2563eb;
+            border: none;
+
+            padding: 10px 18px;
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title h2 {
+            font-size: 36px;
+            color: #1e3a8a;
+        }
+
+        .title p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .chapters {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .chapter {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.08);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .chapter h3 {
+            margin: 0;
+            color: #1e3a8a;
+        }
+
+        .chapter button {
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 18px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        .chapter button:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 700px) {
+
+            .chapters {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>Rocket</h1>
+
+    <button
+        class="back-button"
+        onclick="goBack()">
+
+        Physics
+
+    </button>
+
+</header>
+
+
+<main>
+
+
+    <div class="title">
+
+        <h2>⚛️ Physics</h2>
+
+        <p id="sectionTitle">
+            Select a chapter
+        </p>
+
+    </div>
+
+
+    <div
+        class="chapters"
+        id="chaptersContainer">
+
+    </div>
+
+
+</main>
+
+
+<script>
+
+
+    const section =
+        new URLSearchParams(window.location.search)
+        .get("section");
+
+
+    let sectionName = "Class Notes";
+
+
+    if (section === "recordings") {
+
+        sectionName = "Class Recordings";
+
+    }
+
+
+    if (section === "reports") {
+
+        sectionName = "Test Reports";
+
+    }
+
+
+    document.getElementById("sectionTitle").innerText =
+        sectionName + " - Select a Chapter";
+
+
+    const chaptersContainer =
+        document.getElementById("chaptersContainer");
+
+
+    /*
+       PHYSICS HAS 14 CHAPTERS
+    */
+
+    for (let i = 1; i <= 14; i++) {
+
+        const chapter =
+            document.createElement("div");
+
+        chapter.className = "chapter";
+
+
+        chapter.innerHTML = `
+
+            <h3>
+                Chapter ${i}
+            </h3>
+
+            <button onclick="openChapter(${i})">
+                Open
+            </button>
+
+        `;
+
+
+        chaptersContainer.appendChild(chapter);
+
+    }
+
+
+    function openChapter(chapterNumber) {
+
+        window.location.href =
+            "physics-chapter.html?section="
+            + section
+            + "&chapter="
+            + chapterNumber;
+
+    }
+
+
+    function goBack() {
+
+        window.location.href = "physics.html";
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>
